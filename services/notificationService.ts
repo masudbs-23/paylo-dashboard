@@ -19,6 +19,7 @@ export interface NotificationListResponse {
 export interface CreateNotificationRequest {
   title: string;
   description: string;
+  imageUrl?: File;
 }
 
 export const notificationService = {
@@ -43,6 +44,9 @@ export const notificationService = {
     const formData = new FormData();
     formData.append('title', data.title);
     formData.append('description', data.description);
+    if (data.imageUrl) {
+      formData.append('imageUrl', data.imageUrl);
+    }
 
     const response = await fetch(`${API_BASE_URL}/admin/notification/create`, {
       method: 'POST',

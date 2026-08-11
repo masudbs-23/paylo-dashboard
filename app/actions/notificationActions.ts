@@ -1,6 +1,6 @@
 'use server';
 
-import { notificationService } from '@/services/notificationService';
+import {notificationService} from '@/services/notificationService';
 
 export async function getNotifications(token: string) {
   try {
@@ -12,7 +12,7 @@ export async function getNotifications(token: string) {
   }
 }
 
-export async function createNotification(token: string, data: { title: string; description: string }) {
+export async function createNotification(token: string, data: {title: string; description: string; imageUrl?: File}) {
   try {
     const result = await notificationService.createNotification(token, data);
     return result;
